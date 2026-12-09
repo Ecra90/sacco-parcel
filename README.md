@@ -1,70 +1,273 @@
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# SACCO Parcel Tracking & Management System
 
-## Available Scripts
+A web-based parcel management and tracking platform designed to streamline parcel operations within SACCO transportation services. The system provides administrators with tools to manage parcels, customers, branches, vehicles, payments, and parcel deliveries through a centralized dashboard.
 
-In the project directory, you can run:
+## Overview
 
-### `npm start`
+The SACCO Parcel Tracking & Management System is designed to improve efficiency, accountability, and transparency in parcel transportation operations.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+It enables SACCO administrators to register parcels, monitor their movement, manage transport vehicles, track parcel histories, and oversee payment transactions from one centralized platform.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+The system also provides parcel tracking functionality to make it easier to monitor parcel delivery progress.
 
-### `npm test`
+## Key Features
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 1. Dashboard
+- Centralized administrative dashboard.
+- Overview of parcel operations.
+- Summary of registered parcels and customers.
+- Quick access to management modules.
 
-### `npm run build`
+### 2. Parcel Management
+- Register new parcels.
+- View all registered parcels.
+- Track parcel delivery status.
+- Access individual parcel records.
+- View parcel movement history.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 3. Parcel Tracking
+- Track parcels through their tracking information.
+- Monitor parcel delivery progress.
+- View parcel status and history.
+- Access tracking information.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 4. Branch Management
+- Register SACCO branches.
+- View available branches.
+- Manage branch information.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 5. Vehicle Management
+- Register and manage SACCO vehicles.
+- Store vehicle registration details.
+- Assign drivers to vehicles.
+- Monitor vehicle information.
 
-### `npm run eject`
+### 6. Vehicle Tracking
+- Interactive map-based vehicle tracking.
+- View vehicle locations.
+- Monitor vehicle movement status.
+- Access vehicle route history.
+- Refresh vehicle location information.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 7. Customer Management
+- Register customers.
+- View customer information.
+- Manage customer records.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 8. Payment Management
+- Record parcel payments.
+- View payment transactions.
+- Monitor payment information.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### 9. Reports
+- Access operational reports.
+- Review parcel and payment information.
+- Monitor system activities.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 10. Settings & Administration
+- Manage system settings.
+- Administrator profile management.
+- Session management and logout.
+- User authentication.
 
-## Learn More
+## Technology Stack
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Frontend
+- React.js
+- React Router
+- JavaScript
+- CSS3
+- Lucide React Icons
+- Leaflet Maps
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Backend
+- Python
+- Flask
+- Flask REST API
 
-### Code Splitting
+### Database
+- MySQL
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Development Tools
+- Git & GitHub
+- Visual Studio Code
+- Postman
+- phpMyAdmin
 
-### Analyzing the Bundle Size
+## Project Structure
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+The project is organized into two main applications:
 
-### Making a Progressive Web App
+### Frontend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```text
+sacco-parcel/
+│
+├── public/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── assets/
+│   ├── App.jsx
+│   ├── App.css
+│   └── main.jsx
+│
+└── package.json
+```
 
-### Advanced Configuration
+### Backend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```text
+sacco-backend/
+│
+├── app.py
+├── db.py
+├── auth.py
+├── parcels.py
+├── customers.py
+├── branches.py
+├── vehicles.py
+├── payments.py
+├── settings.py
+└── assistant.py
+```
 
-### Deployment
+## Installation & Setup
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Prerequisites
 
-### `npm run build` fails to minify
+Ensure you have installed:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Node.js and npm
+- Python 3
+- MySQL Server
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+### 2. Frontend Setup
+
+Navigate to the frontend directory:
+
+```bash
+cd sacco-parcel
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+### 3. Backend Setup
+
+Open another terminal:
+
+```bash
+cd sacco-backend
+```
+
+Install the required Python dependencies:
+
+```bash
+pip install flask flask-cors mysql-connector-python
+```
+
+Start the Flask server:
+
+```bash
+python3 app.py
+```
+
+The backend API runs at:
+
+```text
+http://127.0.0.1:5000
+```
+
+### 4. Database Configuration
+
+1. Start your MySQL server.
+2. Create the project database.
+3. Configure your database connection in `db.py`.
+4. Import or create the required database tables.
+5. Ensure the backend has the correct database credentials.
+
+**Important:** Database credentials should be stored securely in environment variables rather than committed to GitHub.
+
+## Application Modules
+
+| Module | Description |
+|---|---|
+| Dashboard | Overview of SACCO operations |
+| Register Parcel | Register incoming parcels |
+| All Parcels | View registered parcels |
+| Track Parcel | Track parcel deliveries |
+| Parcel History | View parcel movement records |
+| Branches | Manage SACCO branches |
+| Vehicles | Manage transport vehicles |
+| Vehicle Tracking | Monitor vehicle locations |
+| Vehicle Route History | View vehicle movement history |
+| Customers | Manage customer information |
+| Payments | Manage parcel transactions |
+| Reports | Review operational information |
+| Settings | Configure system preferences |
+
+## Security
+
+The system incorporates administrative authentication and session management.
+
+Additional security measures include:
+- Secure password handling.
+- Protected administrative endpoints.
+- Database credential protection.
+- Input validation.
+- Controlled access to management modules.
+
+## Project Status
+
+**Development Status: In Progress**
+
+The system is currently under active development, with its core management modules and tracking functionality being implemented and refined.
+
+Some features may undergo changes as development continues.
+
+## Future Improvements
+
+Planned enhancements include:
+
+- Advanced parcel tracking notifications.
+- WhatsApp and SMS customer communication.
+- Intelligent chatbot assistance.
+- Automated delivery notifications.
+- Advanced analytics and reporting.
+- Improved route monitoring.
+- Enhanced customer-facing tracking portal.
+
+## Author
+
+**Ecra Wangeci Muthoni**
+
+Certified Full Stack Developer  
+BSc Information Technology Student
+
+GitHub: [Ecra90](https://github.com/Ecra90)
+
+Portfolio: https://ecradev-nu.vercel.app
+
+---
+
+## License
+
+This project is currently under development. Licensing and distribution terms will be established upon release.
