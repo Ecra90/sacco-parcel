@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { History, MapPin, RefreshCw } from "lucide-react";
 
-const API = "http://127.0.0.1:5000/api";
+const API = "http://localhost:5000/api";
 
 function VehicleLocationHistory() {
   const [vehicles, setVehicles] = useState([]);

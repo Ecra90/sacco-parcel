@@ -13,8 +13,11 @@ import {
   Wallet,
   Radio,
   Clock,
+  Route,
+  Bot,
   History,
-  Navigation
+  Navigation,
+  MessageCircle
 } from "lucide-react";
 
 const Sidebar = ({ onLogout }) => {
@@ -29,8 +32,15 @@ const Sidebar = ({ onLogout }) => {
     { name: "Vehicle Tracking", icon: Navigation, path: "/vehicle-tracking" },
     { name: "Driver GPS", icon: Radio, path: "/driver-tracking" },
     { name: "Location History", icon: Clock, path: "/vehicle-location-history" },
+    {
+      name: "Vehicle Route History",
+      icon: Route,
+      path: "/vehicle-route-history"
+    },
     { name: "Customers", icon: Users, path: "/customers" },
     { name: "Payments", icon: Wallet, path: "/payments" },
+    { name: "AI Assistant", icon: Bot, path: "/assistant" },
+    { name: "Communications", icon: MessageCircle, path: "/communications" },
     { name: "Reports", icon: BarChart3, path: "/reports" },
     { name: "Settings", icon: Settings, path: "/settings" }
   ];

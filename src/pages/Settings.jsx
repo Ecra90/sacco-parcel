@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Settings as SettingsIcon, Save } from "lucide-react";
 
-const API = "http://127.0.0.1:5000/api";
+const API = "http://localhost:5000/api";
 
 function Settings() {
 const defaultSettings = {

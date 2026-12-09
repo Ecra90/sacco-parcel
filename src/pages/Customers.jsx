@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Users, Search, Pencil, Trash2, Plus } from "lucide-react";
 
-const API_URL = "http://127.0.0.1:5000/api/customers";
+const API_URL = "http://localhost:5000/api/customers";
 
 function Customers() {
   const [customers, setCustomers] = useState([]);

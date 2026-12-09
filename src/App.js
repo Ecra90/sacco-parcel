@@ -25,10 +25,13 @@ import ParcelHistory from "./pages/ParcelHistory";
 import VehicleTracking from "./pages/VehicleTracking";
 import DriverTracking from "./pages/DriverTracking";
 import VehicleLocationHistory from "./pages/VehicleLocationHistory";
+import VehicleRouteHistory from "./pages/VehicleRouteHistory";
+import Assistant from "./pages/Assistant";
+import Communications from "./pages/Communications";
 
 import "./App.css";
 
-const API = "http://127.0.0.1:5000/api";
+const API = "http://localhost:5000/api";
 
 function AppContent() {
   const [user, setUser] = useState(null);
@@ -107,7 +110,7 @@ function AppContent() {
         element={
           user ? (
             <div className="app-container">
-              <Sidebar onLogout={handleLogout}/>
+              <Sidebar onLogout={handleLogout} />
 
               <main className="main-content">
                 <Header
@@ -131,6 +134,12 @@ function AppContent() {
                   <Route path="/vehicle-tracking" element={<VehicleTracking />} />
                   <Route path="/driver-tracking" element={<DriverTracking />} />
                   <Route path="/vehicle-location-history" element={<VehicleLocationHistory />} />
+                  <Route
+                    path="/vehicle-route-history"
+                    element={<VehicleRouteHistory />}
+                  />
+                  <Route path="/assistant" element={<Assistant />} />
+                  <Route path="/communications" element={<Communications />} />
                   <Route
                     path="*"
                     element={<Navigate to="/dashboard" replace />}

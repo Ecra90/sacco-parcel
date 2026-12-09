@@ -10,7 +10,7 @@ import {
   Eye,
 } from "lucide-react";
 
-const API = "http://127.0.0.1:5000/api";
+const API = "http://localhost:5000/api";
 
 function Payments() {
   const [parcels, setParcels] = useState([]);

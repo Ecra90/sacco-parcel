@@ -10,7 +10,7 @@ import L from "leaflet";
 import { Navigation, RefreshCw } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 
-const API = "http://127.0.0.1:5000/api";
+const API = "http://localhost:5000/api";
 
 const routeIcon = new L.Icon({
   iconUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png",

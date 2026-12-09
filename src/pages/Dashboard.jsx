@@ -27,8 +27,8 @@ const Dashboard = () => {
 
         const [parcelsResponse, customersResponse] =
           await Promise.all([
-            fetch("http://127.0.0.1:5000/api/parcels"),
-            fetch("http://127.0.0.1:5000/api/customers")
+            fetch("http://localhost:5000/api/parcels"),
+            fetch("http://localhost:5000/api/customers")
           ]);
 
         const parcelsData = await parcelsResponse.json();

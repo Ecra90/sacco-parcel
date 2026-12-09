@@ -10,7 +10,7 @@ function AllParcels() {
   const fetchParcels = async () => {
     try {
       const response = await fetch(
-        "http://127.0.0.1:5000/api/parcels"
+        "http://localhost:5000/api/parcels"
       );
 
       const result = await response.json();
@@ -74,7 +74,7 @@ function AllParcels() {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:5000/api/parcels/${encodeURIComponent(
+        `http://localhost:5000/api/parcels/${encodeURIComponent(
           trackingNumber
         )}/status`,
         {

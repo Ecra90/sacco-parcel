@@ -43,7 +43,7 @@ function RegisterParcel() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:5000/api/parcels",
+        "http://localhost:5000/api/parcels",
         {
           method: "POST",
           headers: {

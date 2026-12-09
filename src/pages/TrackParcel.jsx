@@ -32,8 +32,8 @@ function TrackParcel() {
 
     try {
       const [parcelsResponse, historyResponse] = await Promise.all([
-        fetch("http://127.0.0.1:5000/api/parcels"),
-        fetch("http://127.0.0.1:5000/api/parcel-history")
+        fetch("http://localhost:5000/api/parcels"),
+        fetch("http://localhost:5000/api/parcel-history")
       ]);
 
       const parcelsData = await parcelsResponse.json();
