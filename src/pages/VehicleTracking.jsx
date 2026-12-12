@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import {
     MapContainer,
     TileLayer,
@@ -26,8 +26,8 @@ function MapUpdater({ vehicle }) {
     useEffect(() => {
         if (
             vehicle &&
-            vehicle.latitude !== null &&
-            vehicle.longitude !== null
+            vehicle.latitude != null &&
+            vehicle.longitude != null
         ) {
             map.flyTo(
                 [Number(vehicle.latitude), Number(vehicle.longitude)],
@@ -45,8 +45,9 @@ function VehicleTracking() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    const fetchVehicles = async () => {
-        setLoading(true);
+    // FETCH LIVE VEHICLE LOCATIONS
+
+    const fetchVehicles = useCallback(async () => {
         setError("");
 
         try {
@@ -66,21 +67,25 @@ function VehicleTracking() {
 
             setVehicles(updatedVehicles);
 
-            if (selectedVehicle) {
-                const updated = updatedVehicles.find(
+            setSelectedVehicle(previous => {
+                if (!previous) return null;
+
+                return updatedVehicles.find(
                     vehicle =>
                         vehicle.registration_number ===
-                        selectedVehicle.registration_number
-                );
+                        previous.registration_number
+                ) || null;
+            });
 
-                setSelectedVehicle(updated || null);
-            }
         } catch (err) {
+            console.error("Vehicle tracking error:", err);
             setError(err.message || "Unable to refresh vehicle locations.");
         } finally {
             setLoading(false);
         }
-    };
+    }, []);
+
+    // INITIAL LOAD AND AUTOMATIC REFRESH EVERY 10 SECONDS
 
     useEffect(() => {
         fetchVehicles();
@@ -88,28 +93,33 @@ function VehicleTracking() {
         const interval = setInterval(fetchVehicles, 10000);
 
         return () => clearInterval(interval);
+    }, [fetchVehicles]);
 
-    }, []);
+    // FILTER VEHICLES WITH GPS COORDINATES
 
     const trackedVehicles = vehicles.filter(
         vehicle =>
-            vehicle.latitude !== null &&
-            vehicle.longitude !== null
+            vehicle.latitude != null &&
+            vehicle.longitude != null
     );
+
+    // FORMAT GPS UPDATE TIME
 
     const formatTime = value => {
         if (!value) return "No GPS update";
 
         return new Date(value).toLocaleString();
-
     };
 
     return (
         <div className="vehicle-tracking-page">
+
             <div className="tracking-heading">
                 <div>
                     <h1>Live Vehicle Tracking</h1>
-                    <p>Monitor your SACCO vehicles and their latest GPS positions.</p>
+                    <p>
+                        Monitor your SACCO vehicles and their latest GPS positions.
+                    </p>
                 </div>
 
                 <button
@@ -121,7 +131,10 @@ function VehicleTracking() {
                 </button>
             </div>
 
+            {/* TRACKING SUMMARY */}
+
             <div className="tracking-summary">
+
                 <div className="tracking-stat">
                     <span>Total Vehicles</span>
                     <strong>{vehicles.length}</strong>
@@ -136,24 +149,33 @@ function VehicleTracking() {
                     <span>Without GPS</span>
                     <strong>{vehicles.length - trackedVehicles.length}</strong>
                 </div>
+
             </div>
 
-            {error && <p className="tracking-error">{error}</p>}
+            {error && (
+                <p className="tracking-error">{error}</p>
+            )}
+
+            {/* MAP AND VEHICLE LIST */}
 
             <div className="tracking-layout">
+
                 <div className="tracking-map-container">
+
                     <MapContainer
                         center={[-0.0236, 37.9062]}
                         zoom={6}
                         scrollWheelZoom={true}
                         className="tracking-map"
                     >
+
                         <TileLayer
                             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                         />
 
                         {trackedVehicles.map(vehicle => (
+
                             <Marker
                                 key={vehicle.registration_number}
                                 position={[
@@ -165,21 +187,41 @@ function VehicleTracking() {
                                     click: () => setSelectedVehicle(vehicle)
                                 }}
                             >
+
                                 <Popup>
-                                    <strong>{vehicle.registration_number}</strong>
-                                    <p>Driver: {vehicle.driver_name || "Not assigned"}</p>
+                                    <strong>
+                                        {vehicle.registration_number}
+                                    </strong>
+
+                                    <p>
+                                        Driver: {vehicle.driver_name || "Not assigned"}
+                                    </p>
+
                                     <p>Status: {vehicle.status}</p>
-                                    <p>Speed: {vehicle.speed_kmh ?? "N/A"} km/h</p>
-                                    <p>Last update: {formatTime(vehicle.recorded_at)}</p>
+
+                                    <p>
+                                        Speed: {vehicle.speed_kmh ?? "N/A"} km/h
+                                    </p>
+
+                                    <p>
+                                        Last update: {formatTime(vehicle.recorded_at)}
+                                    </p>
                                 </Popup>
+
                             </Marker>
+
                         ))}
 
                         <MapUpdater vehicle={selectedVehicle} />
+
                     </MapContainer>
+
                 </div>
 
+                {/* VEHICLE LIST */}
+
                 <div className="tracking-vehicle-list">
+
                     <h2>Vehicles</h2>
 
                     {loading ? (
@@ -187,37 +229,63 @@ function VehicleTracking() {
                     ) : vehicles.length === 0 ? (
                         <p>No vehicles registered.</p>
                     ) : (
+
                         vehicles.map(vehicle => (
+
                             <button
                                 type="button"
                                 key={vehicle.registration_number}
-                                className={`tracking-vehicle-card ${selectedVehicle?.registration_number ===
-                                        vehicle.registration_number
+                                className={`tracking-vehicle-card ${
+                                    selectedVehicle?.registration_number ===
+                                    vehicle.registration_number
                                         ? "selected"
                                         : ""
-                                    }`}
+                                }`}
                                 onClick={() => setSelectedVehicle(vehicle)}
                             >
+
                                 <div className="tracking-card-top">
-                                    <strong>{vehicle.registration_number}</strong>
-                                    <span>{vehicle.status || "Unknown"}</span>
+
+                                    <strong>
+                                        {vehicle.registration_number}
+                                    </strong>
+
+                                    <span>
+                                        {vehicle.status || "Unknown"}
+                                    </span>
+
                                 </div>
 
-                                <p>{vehicle.vehicle_type || "Vehicle"}</p>
-                                <p>Driver: {vehicle.driver_name || "Not assigned"}</p>
                                 <p>
-                                    {vehicle.latitude !== null
+                                    {vehicle.vehicle_type || "Vehicle"}
+                                </p>
+
+                                <p>
+                                    Driver: {vehicle.driver_name || "Not assigned"}
+                                </p>
+
+                                <p>
+                                    {vehicle.latitude != null &&
+                                    vehicle.longitude != null
                                         ? "GPS location available"
                                         : "Waiting for GPS"}
                                 </p>
-                                <small>{formatTime(vehicle.recorded_at)}</small>
-                            </button>
-                        ))
-                    )}
-                </div>
-            </div>
-        </div>
 
+                                <small>
+                                    {formatTime(vehicle.recorded_at)}
+                                </small>
+
+                            </button>
+
+                        ))
+
+                    )}
+
+                </div>
+
+            </div>
+
+        </div>
     );
 }
 

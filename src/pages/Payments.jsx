@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import {
   Wallet,
   Search,
@@ -46,7 +46,7 @@ function Payments() {
 
   // LOAD PARCELS AND PAYMENTS FROM FLASK
 
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     try {
       setLoading(true);
 
@@ -71,22 +71,24 @@ function Payments() {
       setParcels(formattedParcels);
       setPayments(paymentsData.map(formatPayment));
 
-      setParcels(formattedParcels);
-      setPayments(paymentsData.map(formatPayment));
-
       const settings = JSON.parse(
         localStorage.getItem("saccoSettings") || "{}"
       );
 
       setSaccoSettings(settings);
+
     } catch (error) {
       console.error("Payment loading error:", error);
       alert("Could not load payment information. Check your Flask server.");
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+  
   useEffect(() => {
     fetchData();
   }, []);
